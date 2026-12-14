@@ -1,0 +1,2 @@
+Opsional: kalau mau pakai file video MP4 lokal (selain Google Drive), taruh videonya di sini lalu daftarkan di config.js:
+{ type: "local", src: "assets/videos/nama-video.mp4", caption: "Kenangan kita" }

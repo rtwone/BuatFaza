@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Buat Faza 💌</title>
+  <meta name="description" content="ada sesuatu dari Riyan…" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Buat Faza 💌" />
+  <meta property="og:description" content="ada sesuatu dari Riyan…" />
+
+  <!-- Emoji Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background particles canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Desktop wrapper / mobile phone frame -->
+  <main class="phone-shell" id="app">
+    <!-- Top progress dots -->
+    <header class="top-bar" id="top-bar" aria-label="Progres cerita">
+      <div class="progress-dots" id="progress-dots"></div>
+    </header>
+
+    <!-- SCENE 1: Intro / Gift -->
+    <section class="scene is-active" id="scene-intro" data-scene="0" aria-label="Pembuka">
+      <div class="scene-inner center-col">
+        <div class="intro-badge">khusus buat kamu</div>
+        <h1 class="handwriting title-xl">Buat Faza 💌</h1>
+        <p class="subtitle-muted">(dari Riyan, jangan di-close dulu yaa wkwk)</p>
+
+        <button
+          type="button"
+          class="gift-btn"
+          id="open-gift-btn"
+          aria-label="Buka kado dari Riyan"
+        >
+          <span class="gift-glow" aria-hidden="true"></span>
+          <span class="gift-box" aria-hidden="true">
+            <span class="gift-lid">
+              <span class="gift-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </span>
+              <span class="gift-ribbon-h"></span>
+            </span>
+            <span class="gift-body">
+              <span class="gift-ribbon-v"></span>
+            </span>
+          </span>
+        </button>
+
+        <p class="tap-hint">Tap kadonya buat buka ✨</p>
+        <div class="burst-layer" id="gift-burst" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: Greeting -->
+    <section class="scene" id="scene-greeting" data-scene="1" aria-label="Sapaan">
+      <div class="scene-inner center-col">
+        <div class="chibi-wrap" aria-hidden="true">
+          <div class="chibi-heart">🥹</div>
+          <div class="chibi-shadow"></div>
+        </div>
+
+        <div class="greeting-card glass-card">
+          <p class="greeting-line handwriting" id="greet-line-1"></p>
+          <p class="greeting-line" id="greet-line-2"></p>
+          <p class="greeting-line" id="greet-line-3"></p>
+        </div>
+
+        <button type="button" class="btn-primary next-scene-btn" id="greet-next-btn" data-next="2">
+          Lanjut →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Peta Perjalanan & Kenangan -->
+    <section class="scene scene-scroll" id="scene-memories" data-scene="2" aria-label="Peta Perjalanan Kita">
+      <div class="scene-inner scroll-col">
+        <div class="section-head">
+          <span class="pill-tag">✨ Flashback dikit</span>
+          <h2 class="handwriting title-lg">Peta Perjalanan Kita</h2>
+          <p class="subtitle-muted">Scroll pelan-pelan ya, ada yang bisa di-tap juga</p>
+        </div>
+
+        <!-- SVG Route Map -->
+        <div class="map-card glass-card">
+          <svg
+            class="route-svg"
+            id="route-svg"
+            viewBox="0 0 340 230"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Peta rute perjalanan Waru ke Pasuruan, Jember, Bukit Premium, dan Jakarta"
+          >
+            <defs>
+              <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="50%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#fb7185" />
+              </linearGradient>
+            </defs>
+            <!-- Soft background track -->
+            <path
+              d="M34 175 C 66 138, 86 146, 108 122 C 136 92, 166 132, 194 112 C 222 92, 234 56, 256 62 C 284 70, 294 118, 306 148"
+              stroke="rgba(225, 29, 72, 0.16)"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-dasharray="6 6"
+            />
+            <!-- Animated active route -->
+            <path
+              class="route-path"
+              id="route-path"
+              d="M34 175 C 66 138, 86 146, 108 122 C 136 92, 166 132, 194 112 C 222 92, 234 56, 256 62 C 284 70, 294 118, 306 148"
+              stroke="url(#routeGrad)"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+
+            <!-- Pins -->
+            <g class="map-pin" style="--pin-delay: 0.2s">
+              <circle cx="34" cy="175" r="7" fill="#e11d48" />
+              <circle cx="34" cy="175" r="12" fill="rgba(225, 29, 72, 0.2)" />
+              <text x="34" y="202" text-anchor="middle" class="pin-label">Waru</text>
+            </g>
+
+            <g class="map-pin" style="--pin-delay: 0.6s">
+              <circle cx="108" cy="122" r="7" fill="#e11d48" />
+              <circle cx="108" cy="122" r="12" fill="rgba(225, 29, 72, 0.2)" />
+              <text x="100" y="96" text-anchor="middle" class="pin-label">Pasuruan</text>
+            </g>
+
+            <g class="map-pin" style="--pin-delay: 1.0s">
+              <circle cx="194" cy="112" r="7" fill="#e11d48" />
+              <circle cx="194" cy="112" r="12" fill="rgba(225, 29, 72, 0.2)" />
+              <text x="194" y="142" text-anchor="middle" class="pin-label">Jember</text>
+            </g>
+
+            <g class="map-pin" style="--pin-delay: 1.4s">
+              <circle cx="256" cy="62" r="7" fill="#e11d48" />
+              <circle cx="256" cy="62" r="12" fill="rgba(225, 29, 72, 0.2)" />
+              <text x="248" y="36" text-anchor="middle" class="pin-label">Bukit Premium</text>
+            </g>
+
+            <g class="map-pin" style="--pin-delay: 1.8s">
+              <circle cx="306" cy="148" r="7" fill="#e11d48" />
+              <circle cx="306" cy="148" r="12" fill="rgba(225, 29, 72, 0.2)" />
+              <text x="300" y="176" text-anchor="middle" class="pin-label">Jakarta</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Memory Cards container (rendered from CONFIG.memories) -->
+        <div class="memories-list" id="memories-list"></div>
+
+        <div class="scene-footer">
+          <button type="button" class="btn-primary next-scene-btn" data-next="3">
+            Lanjut ke Video Kita →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Video Kenangan -->
+    <section class="scene scene-scroll" id="scene-videos" data-scene="3" aria-label="Video Kenangan">
+      <div class="scene-inner scroll-col">
+        <div class="section-head">
+          <span class="pill-tag">🎥 Arsip kita</span>
+          <h2 class="handwriting title-lg">Video Kenangan</h2>
+          <p class="subtitle-muted">Geser ke samping buat lihat yang lain yaa</p>
+        </div>
+
+        <div class="video-carousel" id="video-carousel" aria-label="Galeri video kenangan"></div>
+        <div class="video-note" id="video-note"></div>
+
+        <div class="scene-footer">
+          <button type="button" class="btn-primary next-scene-btn" data-next="4">
+            Main Bentar Yuk →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: Mini Game Tangkap Hati -->
+    <section class="scene" id="scene-game" data-scene="4" aria-label="Mini Game Tangkap Hati">
+      <div class="scene-inner game-col">
+        <div class="section-head compact">
+          <h2 class="handwriting title-lg">Tangkap Hati 💖</h2>
+          <p class="subtitle-muted">Tangkap <strong id="game-target-text">10</strong> hati sebelum waktu habis! Hindari 💢 ya.</p>
+        </div>
+
+        <div class="game-hud glass-card">
+          <div class="hud-item">
+            <span class="hud-label">Skor</span>
+            <span class="hud-val" id="game-score">0 / 10</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Waktu</span>
+            <span class="hud-val" id="game-timer">25s</span>
+          </div>
+        </div>
+
+        <div class="game-stage-wrap">
+          <canvas id="game-canvas" width="340" height="390"></canvas>
+          <div class="game-toast" id="game-toast" aria-live="polite"></div>
+
+          <!-- Start / Win / Lose Overlay -->
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-card glass-card">
+              <div class="overlay-emoji" id="game-overlay-emoji">🎮</div>
+              <h3 class="handwriting title-md" id="game-overlay-title">Siap main?</h3>
+              <p class="overlay-desc" id="game-overlay-desc">
+                Geser keranjang pakai jari atau mouse buat nangkep 💖. Jangan tangkep 💢!
+              </p>
+              <div class="overlay-actions" id="game-overlay-actions">
+                <button type="button" class="btn-primary" id="game-start-btn">Mulai Main 💖</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: Surat -->
+    <section class="scene scene-scroll" id="scene-letter" data-scene="5" aria-label="Surat dari Riyan">
+      <div class="scene-inner scroll-col">
+        <div class="section-head compact">
+          <span class="pill-tag">✉️ Bacanya pelan-pelan ya</span>
+          <h2 class="handwriting title-lg">Surat Buat Kamu</h2>
+        </div>
+
+        <div class="envelope-stage" id="envelope-stage">
+          <div class="envelope-wrap" id="envelope-wrap">
+            <div class="envelope-back"></div>
+            <div class="letter-paper" id="letter-paper">
+              <div class="letter-content" id="letter-content"></div>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+          </div>
+        </div>
+
+        <div class="letter-controls">
+          <button type="button" class="btn-secondary" id="letter-skip-btn">Tampilkan semua</button>
+          <button type="button" class="btn-primary next-scene-btn is-hidden" id="letter-next-btn" data-next="6">
+            Ada satu pertanyaan lagi →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: Pertanyaan Akhir -->
+    <section class="scene" id="scene-final" data-scene="6" aria-label="Pertanyaan Akhir">
+      <div class="scene-inner center-col final-col" id="final-stage">
+        <!-- Step 1: Mau maafin? -->
+        <div class="final-box glass-card" id="final-question-box">
+          <div class="final-emoji" id="final-emoji">🥺</div>
+          <h2 class="handwriting title-xl" id="final-title">Jadi… mau maafin Riyan?</h2>
+          <p class="runaway-caption" id="runaway-caption" aria-live="polite"></p>
+
+          <div class="final-btn-row" id="final-btn-row">
+            <button type="button" class="btn-primary btn-yes" id="btn-yes">Mau 💖</button>
+            <button type="button" class="btn-no" id="btn-no">Nggak</button>
+          </div>
+        </div>
+
+        <!-- Step 2a: Gentle "Beneran nggak" ending -->
+        <div class="final-box glass-card is-hidden" id="final-gentle-box">
+          <div class="final-emoji">🙂🌸</div>
+          <h2 class="handwriting title-lg">Oke, nggak apa-apa kok 🙂</h2>
+          <p class="final-msg">
+            Makasih udah baca sampai sini, Faza. Aku tetep doain yang terbaik buat kamu.
+          </p>
+          <div id="gentle-wa-slot"></div>
+          <p class="end-credit">dibuat dengan 💖 (dan sedikit begadang) oleh Riyan</p>
+        </div>
+
+        <!-- Step 2b: "Mau" -> Follow up -->
+        <div class="final-box glass-card is-hidden" id="final-followup-box">
+          <div class="final-emoji">🥹💖</div>
+          <h2 class="handwriting title-xl">Makasih Faza 🥹💖</h2>
+          <p class="final-msg">
+            Boleh nggak kita ketemu sekali lagi? Biar aku bisa minta maaf langsung.
+          </p>
+          <div class="followup-btn-row">
+            <button type="button" class="btn-primary" id="btn-meet-yes">Boleh 😊</button>
+            <button type="button" class="btn-secondary" id="btn-meet-later">Nanti dulu ya</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Final confirmation after follow-up -->
+        <div class="final-box glass-card is-hidden" id="final-done-box">
+          <div class="final-emoji" id="final-done-emoji">💌</div>
+          <h2 class="handwriting title-lg" id="final-done-title">Yeay!</h2>
+          <p class="final-msg" id="final-done-msg"></p>
+          <div id="done-wa-slot"></div>
+          <p class="end-credit">dibuat dengan 💖 (dan sedikit begadang) oleh Riyan</p>
+        </div>
+      </div>
+
+      <!-- Confetti / Petals canvas overlay -->
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    </section>
+  </main>
+
+  <!-- Floating Music Button & Fallback Card -->
+  <div class="music-widget" id="music-widget">
+    <div class="music-fallback glass-card is-hidden" id="music-fallback" role="dialog" aria-label="Putar lagu One Only">
+      <div class="music-fb-head">
+        <span class="music-fb-title" id="music-fb-title">One Only – Pamungkas 🎶</span>
+        <button type="button" class="music-fb-close" id="music-fb-close" aria-label="Tutup pemutar musik">✕</button>
+      </div>
+      <p class="music-fb-hint">File audio lokal belum ada, putar langsung di sini ya:</p>
+      <div class="music-fb-links" id="music-fb-links"></div>
+    </div>
+
+    <button
+      type="button"
+      class="music-btn"
+      id="music-btn"
+      aria-label="Putar atau jeda musik"
+      title="One Only – Pamungkas"
+    >
+      <span class="vinyl-disc" id="vinyl-disc" aria-hidden="true">🎵</span>
+    </button>
+  </div>
+
+  <audio id="bg-audio" loop autoplay preload="auto"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
